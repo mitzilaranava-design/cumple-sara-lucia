@@ -1,0 +1,18 @@
+:root {
+  --color-purple:       #7c3aed;
+  --color-purple-dark:  #5b21b6;
+  --color-purple-light: #a78bfa;
+  --color-lilac:        #ddd6fe;
+  --color-lilac-light:  #ede9fe;
+  --color-pink:         #ec4899;
+  --color-pink-light:   #fbcfe8;
+  --color-pink-soft:    #fdf2f8;
+  --color-white:        #ffffff;
+  --color-text:         #1e1b4b;
+  --color-text-muted:   #6b7280;
+  --color-bg:           #faf5ff;
+  --color-bg-alt:       #fdf2f8;
+  --font-serif:         'Playfair Display', serif;
+  --font-sans:          'Poppins', sans-serif;
+  --font-script:        'Dancing Script', cursive;
+}
