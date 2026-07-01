@@ -32,7 +32,7 @@ export const EVENT = {
     mapsUrl: "https://maps.app.goo.gl/K5TVusAB5vg23CVY6",
   },
 
-  rsvpDeadline: "10 de agosto de 2025",
+  rsvpDeadline: "15 de julio de 2026",
 
   schedule: [
     { time: "11:00 AM", event: "Ceremonia de Presentación", icon: "⛪" },

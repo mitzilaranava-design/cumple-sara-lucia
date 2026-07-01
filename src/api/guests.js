@@ -14,7 +14,12 @@
  * CREATE POLICY "confirmar propio" ON invitados_cumple
  *   FOR UPDATE USING (true) WITH CHECK (true);
  *
- * -- INSERT y DELETE bloqueados sin política explícita
+ * -- INSERT/DELETE (requieren service_role — ejecutar en Supabase Dashboard):
+ * CREATE POLICY "admin insert" ON invitados_cumple
+ *   FOR INSERT WITH CHECK (auth.role() = 'service_role');
+ *
+ * CREATE POLICY "admin delete" ON invitados_cumple
+ *   FOR DELETE USING (auth.role() = 'service_role');
  * ─────────────────────────────────────────────────────────────
  */
 
@@ -187,5 +192,71 @@ export async function marcarRecordatorio(id) {
     MOCK_GUESTS[id].recordatorios_enviados += 1;
     MOCK_GUESTS[id].ultimo_recordatorio = new Date().toISOString();
   }
+  return { ok: true };
+}
+
+export async function crearInvitado({ nombre, celular, num_invitados }) {
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("invitados_cumple")
+      .insert({ nombre, celular: celular || null, num_invitados: Number(num_invitados) })
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    return data;
+  }
+  await new Promise((r) => setTimeout(r, 300));
+  const id = crypto.randomUUID();
+  const nuevo = {
+    id,
+    nombre,
+    celular: celular || null,
+    num_invitados: Number(num_invitados),
+    num_confirmados: 0,
+    confirmado: false,
+    no_asiste: false,
+    auto_confirmado: false,
+    recordatorios_enviados: 0,
+    ultimo_recordatorio: null,
+    invitacion_enviada: false,
+    invitacion_leida: false,
+  };
+  MOCK_GUESTS[id] = nuevo;
+  return nuevo;
+}
+
+export async function editarInvitado(id, { nombre, celular, num_invitados }) {
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("invitados_cumple")
+      .update({ nombre, celular: celular || null, num_invitados: Number(num_invitados) })
+      .eq("id", id)
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    return data;
+  }
+  await new Promise((r) => setTimeout(r, 300));
+  if (MOCK_GUESTS[id]) {
+    Object.assign(MOCK_GUESTS[id], {
+      nombre,
+      celular: celular || null,
+      num_invitados: Number(num_invitados),
+    });
+  }
+  return MOCK_GUESTS[id];
+}
+
+export async function eliminarInvitado(id) {
+  if (supabase) {
+    const { error } = await supabase
+      .from("invitados_cumple")
+      .delete()
+      .eq("id", id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  }
+  await new Promise((r) => setTimeout(r, 300));
+  delete MOCK_GUESTS[id];
   return { ok: true };
 }

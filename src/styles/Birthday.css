@@ -1143,18 +1143,12 @@
    ───────────────────────────────────────────── */
 .admin-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
   margin-bottom: 24px;
 }
 
 @media (max-width: 540px) {
-  .admin-stats {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 360px) {
   .admin-stats {
     grid-template-columns: repeat(2, 1fr);
   }
