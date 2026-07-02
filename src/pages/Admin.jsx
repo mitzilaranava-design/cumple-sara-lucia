@@ -12,6 +12,7 @@ import {
   marcarNoAsiste,
 } from "../api/guests";
 import { EVENT } from "../data/birthday";
+import TabDetalles from "../components/admin/TabDetalles";
 
 const VALID_ADMIN_TOKEN = import.meta.env.VITE_ADMIN_TOKEN;
 const SITE_URL = import.meta.env.VITE_SITE_URL ?? "http://localhost:5173";
@@ -423,6 +424,7 @@ export default function Admin() {
   const [pagina,    setPagina]      = useState(1);
   const [busqueda,  setBusqueda]    = useState("");
   const [modal,     setModal]       = useState(null); // null=cerrado | {}=nuevo | inv=editar
+  const [pestana,   setPestana]     = useState("invitados");
 
   useEffect(() => {
     const tokenUrl = searchParams.get("t");
@@ -548,6 +550,33 @@ export default function Admin() {
             {EVENT.date} · {EVENT.time}
           </p>
         </motion.div>
+
+        {/* Tabs */}
+        <div style={{ display: "flex", borderBottom: "2px solid #e9d5ff", marginBottom: 24 }}>
+          {[["invitados", "👥 Invitados"], ["detalles", "📋 Detalles"]].map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => setPestana(id)}
+              style={{
+                background: "none",
+                border: "none",
+                borderBottom: pestana === id ? "3px solid #7c3aed" : "3px solid transparent",
+                marginBottom: -2,
+                padding: "10px 18px",
+                fontFamily: "Poppins, sans-serif",
+                fontSize: 14,
+                fontWeight: pestana === id ? 600 : 400,
+                color: pestana === id ? "#7c3aed" : "#888",
+                cursor: "pointer",
+                transition: "color 0.15s",
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {pestana === "invitados" && (<>
 
         {/* Stats */}
         <motion.div
@@ -690,6 +719,11 @@ export default function Admin() {
         <p style={{ textAlign: "center", fontFamily: "Poppins, sans-serif", fontSize: 11, color: "#ccc", marginTop: 32 }}>
           Intervalo de recordatorio: {import.meta.env.VITE_REMINDER_INTERVAL_MINUTES ?? 10080} min
         </p>
+
+        </>)}
+
+        {pestana === "detalles" && <TabDetalles invitados={invitados} />}
+
       </div>
 
       {/* Modal crear/editar */}
